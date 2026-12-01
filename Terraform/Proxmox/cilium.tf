@@ -1,8 +1,3 @@
-# Cilium as CNI + bare-metal LB (L2 announcements + externalIPs), replacing the
-# manual `cilium install` CLI step from Ansible/Nodes/roles/cni/tasks/cilium.yaml.
-# Manifests/Networking/cilium-l2-announcement-policy.yaml and cilium-lb-pool.yaml
-# (synced separately via ArgoCD) depend on l2announcements/externalIPs being
-# enabled here.
 resource "helm_release" "cilium" {
   name             = "cilium"
   repository       = "https://helm.cilium.io"
@@ -83,6 +78,12 @@ resource "helm_release" "cilium" {
 
     ipam = {
       mode = "kubernetes"
+    }
+
+    # running multus adds a second CNI plugin to the kubelet, which causes Cilium to fail to install unless
+    # the exclusive flag is set to false. This is because Cilium will try to take over
+    cni = {
+      exclusive = false
     }
 
     cgroup = {

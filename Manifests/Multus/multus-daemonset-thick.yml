@@ -210,6 +210,29 @@ spec:
                 fieldRef:
                   fieldPath: spec.nodeName
       initContainers:
+        - name: install-cni-plugins
+          # Talos's baked-in /opt/cni/bin only has bridge/flannel/host-local/
+          # loopback/portmap/firewall - no macvlan. storage-network-nad.yaml
+          # needs macvlan, so install it from the upstream plugins image the
+          # same way install-multus-binary (below) installs the multus shim.
+          image: ghcr.io/k8snetworkplumbingwg/plugins:v1.5.1
+          command:
+            - cp
+          args:
+            - -f
+            - /opt/cni/bin/macvlan
+            - /host/opt/cni/bin/macvlan
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "15Mi"
+          securityContext:
+            privileged: true
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+            - name: cnibin
+              mountPath: /host/opt/cni/bin
+              mountPropagation: Bidirectional
         - name: install-multus-binary
           image: ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick
           command:
