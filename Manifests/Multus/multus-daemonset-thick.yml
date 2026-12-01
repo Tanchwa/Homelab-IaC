@@ -220,7 +220,7 @@ spec:
             - cp
           args:
             - -f
-            - /opt/cni/bin/macvlan
+            - /usr/src/cni/bin/macvlan
             - /host/opt/cni/bin/macvlan
           resources:
             requests:
