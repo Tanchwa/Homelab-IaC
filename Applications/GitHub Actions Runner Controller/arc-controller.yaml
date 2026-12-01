@@ -1,0 +1,35 @@
+# Prerequisite (one-time, imperative -- not tracked in git):
+# ArgoCD needs this OCI registry registered as a Helm repo before this
+# Application can sync:
+#
+#   argocd repo add ghcr.io/actions/actions-runner-controller-charts \
+#     --type helm --name actions-runner-controller --enable-oci
+#
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: arc-controller
+  namespace: argocd
+spec:
+  destination:
+    name: ''
+    namespace: arc-systems
+    server: 'https://kubernetes.default.svc'
+  source:
+    path: ''
+    repoURL: 'ghcr.io/actions/actions-runner-controller-charts'
+    targetRevision: 0.15.1
+    chart: gha-runner-scale-set-controller
+    helm:
+      releaseName: arc
+      valueFiles: []
+      values: ''
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

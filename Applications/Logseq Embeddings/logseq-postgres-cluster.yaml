@@ -1,0 +1,57 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: logseq-postgres-cluster
+  namespace: argocd
+spec:
+  destination:
+    name: ''
+    namespace: cnpg-database
+    server: 'https://kubernetes.default.svc'
+  source:
+    path: ''
+    repoURL: 'https://cloudnative-pg.github.io/charts'
+    targetRevision: v0.4.0
+    chart: cluster
+    helm:
+      valueFiles: []
+      values: |
+        mode: "standalone"
+
+        cluster:
+          imageName: "pgvector/pgvector:pg16"
+
+          storage:
+            storageClass: longhorn-postgres
+            size: 10Gi
+          instances: 1
+
+          initdb:
+            database: logseq
+            owner: logseq
+            secret:
+              name: logseq-postgres-user-password
+            postInitSQL:
+              - CREATE EXTENSION IF NOT EXISTS "vector";
+
+          roles:
+            - name: logseq
+              ensure: present
+              login: true
+              passwordSecret:
+                name: logseq-postgres-user-password
+
+          monitoring:
+            enabled: true
+            podMonitor:
+              enabled: true
+
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
