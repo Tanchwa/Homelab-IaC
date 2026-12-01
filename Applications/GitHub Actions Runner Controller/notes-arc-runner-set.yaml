@@ -1,8 +1,9 @@
 # Prerequisite (one-time, manual -- never commit these credentials to git):
-# Create a GitHub App (Settings > Developer settings > GitHub Apps), install it
-# on your account/org, grant it the "Administration" (and "Self-hosted runners"
-# if using fine-grained orgs) repo/org permission, then create the secret this
-# values block references:
+# Create a GitHub App (Settings > Developer settings > GitHub Apps), install
+# it on the Notes repo, grant it the repository permission:
+#   Administration: Read and write
+# (Metadata: Read-only is included by default on every GitHub App.)
+# Then create the secret this values block references:
 #
 #   kubectl create namespace arc-runners
 #   kubectl create secret generic arc-github-app-secret \
@@ -10,6 +11,10 @@
 #     --from-literal=github_app_id=<APP_ID> \
 #     --from-literal=github_app_installation_id=<INSTALLATION_ID> \
 #     --from-file=github_app_private_key=<path-to-downloaded-private-key.pem>
+#
+# Scope is this one repo: githubConfigUrl has to be repository, organization,
+# or enterprise -- there's no "whole personal account" scope, so this can't
+# cover every repo under Tanchwa the way an org-level install could.
 #
 # The runner scale set's registered name on GitHub (used as `runs-on:` in
 # workflows) is this Application's helm releaseName, below: arc-runner-set.
@@ -32,7 +37,7 @@ spec:
       releaseName: arc-runner-set
       valueFiles: []
       values: |
-        githubConfigUrl: "https://github.com/Tanchwa"
+        githubConfigUrl: "https://github.com/Tanchwa/Notes"
         githubConfigSecret: arc-github-app-secret
 
         controllerServiceAccount:
