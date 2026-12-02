@@ -11,7 +11,7 @@ spec:
   source:
     path: ''
     repoURL: 'https://cloudnative-pg.github.io/charts'
-    targetRevision: v0.27.0
+    targetRevision: v0.29.2
     chart: cloudnative-pg
     helm:
       valueFiles: []

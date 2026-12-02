@@ -4,6 +4,15 @@ global:
 configs:
   params:
     server.insecure: "true"
+  cm:
+    resource.exclusions: |
+      - apiGroups:
+        - cilium.io
+        kinds:
+        - CiliumIdentity
+        - CiliumEndpoint
+        clusters:
+        - "*"
 server:
  #extraArgs:
  #  - --auth-mode=server
