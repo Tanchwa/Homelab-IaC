@@ -98,7 +98,7 @@ metadata:
 spec:
   storageClassName: longhorn-v2
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 2.5Gi
@@ -110,7 +110,7 @@ metadata:
 spec:
   storageClassName: longhorn-v2
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 5Gi
