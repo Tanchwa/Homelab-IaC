@@ -37,7 +37,8 @@ spec:
               value: "America/New_York"
             - name: UID
               value: "3001"
-            - name: POSTGRES_HOST=jellyfin-postgres-cluster-rw.cnpg-database.svc.cluster.local
+            - name: POSTGRES_HOST
+              value: jellyfin-postgres-cluster-rw.cnpg-database.svc.cluster.local
             - name: POSTGRES_PORT
               value: "5432"
             - name: POSTGRES_DATABASE
