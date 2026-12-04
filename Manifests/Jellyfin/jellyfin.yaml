@@ -69,9 +69,15 @@ spec:
               name: jellyfin-conf
             - mountPath: /cache
               name: jellyfin-cache
-            - mountPath: /data
+            - mountPath: /data/Movies
               name: media-nfs
               subPath: Movies
+            - mountPath: /data/TV
+              name: media-nfs
+              subPath: TV
+            - mountPath: /data/XXX
+              name: media-nfs
+              subPath: XXX
       restartPolicy: Always
       volumes:
         - persistentVolumeClaim:
