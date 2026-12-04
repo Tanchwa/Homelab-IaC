@@ -51,7 +51,7 @@ spec:
                 secretKeyRef:
                   name: jellyfin-postgress-user-password
                   key: password
-          image: ghcr.io/rogly-net/jellyfin-postgresql:@sha256:944e277c10b4f0a5fc9748736a9e170cf28b9fba81f148a20fc6414f2eda1013
+          image: ghcr.io/rogly-net/jellyfin-postgresql@sha256:944e277c10b4f0a5fc9748736a9e170cf28b9fba81f148a20fc6414f2eda1013
           name: jellyfin
           ports:
             - containerPort: 8096
