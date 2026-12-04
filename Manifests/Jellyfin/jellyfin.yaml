@@ -69,7 +69,7 @@ spec:
               name: jellyfin-conf
             - mountPath: /cache
               name: jellyfin-cache
-            - mountPath: /data/movies
+            - mountPath: /data
               name: media-nfs
               subPath: Movies
       restartPolicy: Always
