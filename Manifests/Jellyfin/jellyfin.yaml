@@ -9,7 +9,7 @@ metadata:
   name: jellyfin
   namespace: mediaserver
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       io.kompose.service: jellyfin
@@ -98,7 +98,7 @@ metadata:
 spec:
   storageClassName: longhorn-v2
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce
   resources:
     requests:
       storage: 2.5Gi
@@ -110,7 +110,7 @@ metadata:
 spec:
   storageClassName: longhorn-v2
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce
   resources:
     requests:
       storage: 5Gi
