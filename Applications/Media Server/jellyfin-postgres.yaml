@@ -19,7 +19,7 @@ spec:
         mode: "standalone"
 
         cluster:
-          imageName: "ghcr.io/cloudnative-pg/postgresql@sha256:6e0bdf657ef224339abc6cd7ad669b049fb26875e7d9456d46bf40ff38e26b1b"
+          imageName: "ghcr.io/cloudnative-pg/postgresql:17.6-minimal-trixie"
 
           storage:
             storageClass: longhorn-postgres

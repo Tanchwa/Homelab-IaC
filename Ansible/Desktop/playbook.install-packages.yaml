@@ -55,6 +55,15 @@
       - sdegler/hyprland
       - matthickford/git-credential-manager
       - aquacash5/nerd-fonts
+    # Dropping a copr from `coprs` does NOT disable it on existing hosts.
+    removed_coprs:
+      - zawertun/hack-fonts            # Nerd Fonts v2.3.3 (2023, fc39) -- breaks v3 icons
+      - elxreno/jetbrains-mono-fonts   # unmaintained since fc34
+    # `state: present` never upgrades an already-installed package, so these
+    # are pinned to latest to pull the v3 builds from aquacash5/nerd-fonts.
+    font_packages:
+      - hack-nerd-fonts
+      - jet-brains-mono-nerd-fonts
     flatpacks:
       - com.spotify.Client
       - com.logseq.Logseq
@@ -71,6 +80,15 @@
         state: enabled
         name: "{{ item }}"
       loop: "{{ coprs }}"
+    - name: Disable Removed Coprs
+      community.general.copr:
+        state: absent
+        name: "{{ item }}"
+      loop: "{{ removed_coprs }}"
+    - name: Upgrade Nerd Fonts
+      dnf:
+        name: "{{ font_packages }}"
+        state: latest
     - name: Install Dnf Packages
       dnf:
         name: "{{ item }}"
@@ -218,14 +236,17 @@
         dest: /tmp/checkout
         force: true
 
+    # copy: runs 2+ module calls PER FILE (stat + copy/file); .icons alone is
+    # ~74k entries, so it crawls for hours. rsync does the whole tree in one pass.
     - name: Copy Dotfiles
-      copy:
+      ansible.posix.synchronize:
         src: /tmp/checkout/{{ item }}
         dest: /home/tanchwa
-        owner: tanchwa
-        group: tanchwa
-        mode: '0755'
-      with_items: "{{ file_patterns }}"
+        compress: false
+        rsync_opts:
+          - "--chown=tanchwa:tanchwa"
+          - "--exclude=.DS_Store"
+      loop: "{{ file_patterns }}"
       delegate_to: localhost
 
 - name: Configure Nvidia Drivers

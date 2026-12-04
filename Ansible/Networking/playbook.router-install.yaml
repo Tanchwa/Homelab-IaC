@@ -35,6 +35,7 @@
       - sonarr
       - vikunja
     public_application_hosts: 
+      - jellyfin
       - emby
       - schedule
     azure_dns_domain_overrides:

@@ -27,6 +27,7 @@ spec:
         # runAsUser: 1002
         # runAsGroup: 1002
         fsGroup: 3001
+        fsGroupChangePolicy: OnRootMismatch
       containers:
         - env:
             - name: GID
