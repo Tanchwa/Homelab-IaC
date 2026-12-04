@@ -11,8 +11,9 @@
       - qt-common
       - qt6-qt5compat
       - qt6-qtdeclarative
-      - hack-fonts
-      - jetbrains-mono-fonts
+      #- hack-fonts
+      - hack-nerd-fonts
+      - jet-brains-mono-nerd-fonts
       - asusctl
       - asusctl-rog-gui
       - supergfxctl
@@ -53,8 +54,7 @@
       - lukenukem/asus-linux
       - sdegler/hyprland
       - matthickford/git-credential-manager
-      - zawertun/hack-fonts
-      - elxreno/jetbrains-mono-fonts
+      - aquacash5/nerd-fonts
     flatpacks:
       - com.spotify.Client
       - com.logseq.Logseq

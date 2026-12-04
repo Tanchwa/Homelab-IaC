@@ -8,7 +8,9 @@ terraform {
 }
 
 provider "google" {
-  project = "cks-practice-438406"
-  region  = "us-central1"
-  zone    = "us-central1-f"
+  project              = "core-project-516603"
+  billing_project      = "core-project-516603"
+  user_project_override = true
+  region               = "us-central1"
+  zone                 = "us-central1-f"
 }
