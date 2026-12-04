@@ -9,6 +9,7 @@ allowVolumeExpansion: true
 volumeBindingMode: Immediate
 reclaimPolicy: Retain
 parameters:
+  dataEngine: "v2"
   numberOfReplicas: "1"
   staleReplicaTimeout: "1440" # 1 day
   #diskSelector: "ssd"
