@@ -1,0 +1,58 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jellyfin-postgres-cluster
+  namespace: argocd
+spec:
+  destination:
+    name: ''
+    namespace: cnpg-database
+    server: 'https://kubernetes.default.svc'
+  source:
+    path: ''
+    repoURL: 'https://cloudnative-pg.github.io/charts'
+    targetRevision: v0.4.0
+    chart: cluster
+    helm:
+      valueFiles: []
+      values: |
+        mode: "standalone"
+
+        cluster:
+          imageName: "ghcr.io/cloudnative-pg/postgresql@sha256:6e0bdf657ef224339abc6cd7ad669b049fb26875e7d9456d46bf40ff38e26b1b"
+
+          storage:
+            storageClass: longhorn-postgres
+            size: 10Gi
+          instances: 1
+
+          initdb:
+            database: jellyfin
+            owner: jellyfin
+            secret:
+              name: jellyfin-postgress-user-password
+
+
+          roles:
+            - name: jellyfin
+              ensure: present
+              login: true
+              superuser: true
+              passwordSecret:
+                name: jellyfin-postgress-user-password
+
+          monitoring:
+            enabled: true
+            podMonitor:
+              enabled: true
+
+
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

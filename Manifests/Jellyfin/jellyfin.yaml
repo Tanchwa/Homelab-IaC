@@ -1,0 +1,162 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: {}
+  creationTimestamp: null
+  labels:
+    io.kompose.service: jellyfin
+    app: jellyfin
+  name: jellyfin
+  namespace: mediaserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: jellyfin
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations: {}
+      creationTimestamp: null
+      labels:
+        io.kompose.network/dockermediaserver-default: "true"
+        io.kompose.service: jellyfin
+    spec:
+      securityContext:
+        # runAsUser: 1002
+        # runAsGroup: 1002
+        fsGroup: 3001
+      containers:
+        - env:
+            - name: GID
+              value: "3001"
+            - name: GIDLIST
+              value: "3001"
+            - name: TZ
+              value: "America/New_York"
+            - name: UID
+              value: "3001"
+            - name: POSTGRES_HOST=jellyfin-postgres-cluster-rw.cnpg-database.svc.cluster.local
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_DATABASE
+              value: "jellyfin"
+            - name: POSTGRES_USER
+              value: "jellyfin"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: jellyfin-postgress-user-password
+                  key: password
+          image: ghcr.io/rogly-net/jellyfin-postgresql:latest
+          name: jellyfin
+          ports:
+            - containerPort: 8096
+              protocol: UDP
+            - containerPort: 8096
+          resources:
+            limits:
+              memory: "3Gi"
+              #cpu: "7000m"
+            requests:
+              memory: "2Gi"
+              #cpu: "6500m"
+          volumeMounts:
+            - mountPath: /config
+              name: jellyfin-conf
+            - mountPath: /cache
+              name: jellyfin-cache
+            - mountPath: /data/movies
+              name: media-nfs
+              subPath: Movies
+      restartPolicy: Always
+      volumes:
+        - persistentVolumeClaim:
+            claimName: jellyfin-cache
+          name: jellyfin-cache
+        - persistentVolumeClaim:
+            claimName: jellyfin-longhorn
+          name: jellyfin-conf
+        - persistentVolumeClaim:
+            claimName: media-nfs
+          name: media-nfs
+status: {}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jellyfin-longhorn
+spec:
+  storageClassName: longhorn-v2
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2.5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jellyfin-cache
+spec:
+  storageClassName: longhorn-v2
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations: {}
+  creationTimestamp: null
+  labels:
+    app: jellyfin
+    io.kompose.service: jellyfin
+  name: jellyfin
+  namespace: mediaserver
+spec:
+  ports:
+    - name: "8096"
+      port: 8096
+      protocol: UDP
+      targetPort: 8096
+    - name: 8096-tcp
+      port: 8096
+      targetPort: 8096
+    - name: "8920"
+      port: 8920
+      targetPort: 8920
+  selector:
+    io.kompose.service: jellyfin
+status:
+  loadBalancer: {}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    cert-manager.io/cluster-issuer: "cloudflare-issuer"
+    cert-manager.io/revision-history-limit: "5"
+  name: jellyfin-ingress-public
+  namespace: mediaserver
+spec:
+  ingressClassName: public-nginx
+  tls:
+  - hosts:
+      - jellyfin.andrewsutliff.com
+    secretName: jellyfin-http-tls
+  rules:
+  - host: "jellyfin.andrewsutliff.com"
+    http:
+      paths:
+      - backend:
+          service:
+            name: jellyfin
+            port:
+              number: 8096
+        path: /
+        pathType: Prefix
