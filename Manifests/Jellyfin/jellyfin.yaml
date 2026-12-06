@@ -101,7 +101,7 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 2.5Gi
+      storage: 5Gi
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
