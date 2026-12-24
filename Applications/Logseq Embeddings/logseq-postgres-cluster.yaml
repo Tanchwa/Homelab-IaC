@@ -19,7 +19,9 @@ spec:
         mode: "standalone"
 
         cluster:
-          imageName: "pgvector/pgvector:pg16"
+          # "standard" images ship pgvector; the cnpg/cluster chart has no
+          # passthrough for spec.postgresql.extensions (image-volume extensions).
+          imageName: "ghcr.io/cloudnative-pg/postgresql:18-standard-trixie"
 
           storage:
             storageClass: longhorn-postgres

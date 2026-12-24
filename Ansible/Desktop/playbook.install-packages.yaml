@@ -189,6 +189,13 @@
       git:
         repo: https://github.com/bhilburn/powerlevel9k.git
         dest: /home/{{ user }}/.oh-my-zsh/custom/themes/powerlevel9k
+    - name: Create Custom Completions Dir
+      file:
+        state: directory
+        path: /home/{{ user }}/.zsh/completions
+        owner: "{{ user }}"
+        group: "{{ user }}"
+        mode: '0755'
 
 - name: Setup Balena Etcher
   hosts: localhost
