@@ -39,6 +39,8 @@ spec:
               value: "smitline.andrewsutliff.com"
             - name: SMITLINE_MEETING_LAUNCHER
               value: "k8s_launcher:create"
+            - name: SMITLINE_ALLOWED_CALLING_CODES
+              value: "1,886"
             - name: SMITLINE_K8S_NAMESPACE
               valueFrom:
                 fieldRef:
