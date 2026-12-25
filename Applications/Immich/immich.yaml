@@ -9,9 +9,9 @@ spec:
     namespace: immich
     server: 'https://kubernetes.default.svc'
   source:
-    path: 'charts/immich'
-    repoURL: 'https://immich-app.github.io/immich-charts'
-    targetRevision: v0.10.3 
+    path: ''
+    repoURL: 'ghcr.io/immich-app/immich-charts'
+    targetRevision: 0.14.0
     chart: immich
     helm:
       valueFiles: []
