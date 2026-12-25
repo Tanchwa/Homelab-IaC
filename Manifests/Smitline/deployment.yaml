@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smitline
+  namespace: smitline
+  labels:
+    app: smitline
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: smitline
+  template:
+    metadata:
+      labels:
+        app: smitline
+    spec:
+      serviceAccountName: smitline
+      containers:
+        - name: smitline
+          # Pin to a version tag (e.g. ghcr.io/tanchwa/smitline:0.3.23-k8s.1) once published from your fork.
+          image: ghcr.io/tanchwa/smitline:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8095
+              protocol: TCP
+            - name: phone-gateway
+              containerPort: 8766
+              protocol: TCP
+          env:
+            - name: SMITLINE_CONTROL_HOST
+              value: "0.0.0.0"
+            - name: SMITLINE_GATEWAY_HOST
+              value: "0.0.0.0"
+            - name: SMITLINE_ALLOWED_HOSTS
+              value: "smitline.andrewsutliff.com"
+            - name: SMITLINE_MEETING_LAUNCHER
+              value: "k8s_launcher:create"
+            - name: SMITLINE_K8S_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: SMITLINE_K8S_POD_TEMPLATE
+              value: "/etc/smitline/meeting-pod-template.yaml"
+            - name: SMITLINE_K8S_INSTANCE
+              value: "homelab"
+            - name: SMITLINE_MAX_MEETINGS
+              value: "2"
+          readinessProbe:
+            httpGet:
+              path: /calls
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: "127.0.0.1:8095"
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /calls
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: "127.0.0.1:8095"
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: meeting-pod-template
+              mountPath: /etc/smitline
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: smitline-data
+        - name: meeting-pod-template
+          configMap:
+            name: smitline-meeting-pod-template

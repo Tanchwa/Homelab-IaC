@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: smitline
+  namespace: smitline
+  labels:
+    app: smitline
+spec:
+  type: ClusterIP
+  selector:
+    app: smitline
+  ports:
+    - name: http
+      port: 8095
+      targetPort: http
+      protocol: TCP
+    # Ready for when you later expose /twilio/* on public-nginx:
+    - name: phone-gateway
+      port: 8766
+      targetPort: phone-gateway
+      protocol: TCP
