@@ -1,0 +1,7 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: cilium-public
+spec:
+  controllerName: io.cilium/gateway-controller
+  description: Cilium Gateway API class for public external-facing homelab services

@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cilium-private
+  namespace: argocd
+spec:
+  destination:
+    name: ''
+    namespace: cilium-private
+    server: 'https://kubernetes.default.svc'
+  source:
+    path: 'Manifests/Gateway-API/cilium-private'
+    repoURL: >-
+      https://github.com/Tanchwa/Homelab-IaC
+    targetRevision: HEAD
+    kustomize: {}
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: todoist-webhook-route-public
+  namespace: todoist-webhook
+spec:
+  parentRefs:
+    - name: cilium-public
+      namespace: cilium-public
+      sectionName: https
+  hostnames:
+    - schedule.andrewsutliff.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: todoist-webhook
+          port: 5000
