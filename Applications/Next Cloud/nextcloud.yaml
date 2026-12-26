@@ -20,10 +20,7 @@ spec:
           extraVolumes:
           extraVolumeMounts:
         ingress:
-          enabled: "true"
-          className: "private-nginx"
-          annotations:
-            - cert-manager.io/cluster-issuer: "cloudflare-issuer" 
+          enabled: false
   sources: []
   project: default
   syncPolicy:

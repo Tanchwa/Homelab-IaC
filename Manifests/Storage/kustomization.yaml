@@ -6,3 +6,4 @@ resources:
   - storage-network-nad.yaml
   - longhorn-v2-nodes.yaml
   - longhorn-v2-sc.yaml
+  - longhorn-httproute.yaml

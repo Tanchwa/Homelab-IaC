@@ -17,9 +17,7 @@ spec:
       valueFiles: []
       values: |
         ingress:
-          host: longhorn.andrewsutliff.com
-          enabled: true
-          ingressClassName: private-nginx
+          enabled: false
         preUpgradeChecker:
           jobEnabled: false
         defaultBackupStore:

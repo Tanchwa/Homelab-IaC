@@ -21,28 +21,10 @@ spec:
             serviceMonitorNamespaceSelector: {}
         grafana:
           ingress:
-            enabled: true
-            annotations:
-              cert-manager.io/cluster-issuer: "cloudflare-issuer"
-              kubernetes.io/ingress.class: "private-nginx"
-            hosts: 
-              - "grafana.andrewsutliff.com"
-            tls:
-              - hosts:
-                  - "grafana.andrewsutliff.com"
-                secretName: grafana-http-tls
-            paths: 
-              - "/"
+            enabled: false
         alertmanager:
           ingress:
-            enabled: true
-            annotations:
-              cert-manager.io/cluster-issuer: "cloudflare-issuer"
-              kubernetes.io/ingress.class: "private-nginx"
-            hosts: 
-              - "alertmanager.andrewsutliff.com"
-            paths: 
-              - "/"
+            enabled: false
   sources: []
   project: default
   syncPolicy:

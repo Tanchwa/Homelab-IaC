@@ -19,9 +19,12 @@ server:
   service:
     type: ClusterIP
   ingress:
+    enabled: false
+  httproute:
     enabled: true
-    ingressClassName: private-nginx
-    hostname: argo.andrewsutliff.com
-    annotations:
-      cert-manager.io/cluster-issuer: cloudflare-issuer
-    tls: true
+    parentRefs:
+      - name: cilium-private
+        namespace: cilium-private
+        sectionName: https
+    hostnames:
+      - argo.andrewsutliff.com

@@ -116,6 +116,17 @@ resource "helm_release" "cilium" {
     bpf = {
       lbExternalClusterIP = true
     }
+
+    # Enable Cilium Gateway API controller (requires Gateway API v1.2.0 CRDs
+    # installed first via Applications/Gateway-API/gateway-api-crds.yaml).
+    # Custom GatewayClasses (cilium-private and cilium-public) are managed via
+    # ArgoCD rather than creating the default "cilium" GatewayClass.
+    gatewayAPI = {
+      enabled = true
+      gatewayClass = {
+        create = "false"
+      }
+    }
   })]
 
   timeout = 480

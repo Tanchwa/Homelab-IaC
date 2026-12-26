@@ -142,29 +142,23 @@ spec:
 status:
   loadBalancer: {}
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
-    cert-manager.io/cluster-issuer: "cloudflare-issuer"
-    cert-manager.io/revision-history-limit: "5"
-  name: jellyfin-ingress-public
+  name: jellyfin-route-public
   namespace: mediaserver
 spec:
-  ingressClassName: public-nginx
-  tls:
-  - hosts:
-      - jellyfin.andrewsutliff.com
-    secretName: jellyfin-http-tls
+  parentRefs:
+    - name: cilium-public
+      namespace: cilium-public
+      sectionName: https
+  hostnames:
+    - jellyfin.andrewsutliff.com
   rules:
-  - host: "jellyfin.andrewsutliff.com"
-    http:
-      paths:
-      - backend:
-          service:
-            name: jellyfin
-            port:
-              number: 8096
-        path: /
-        pathType: Prefix
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: jellyfin
+          port: 8096

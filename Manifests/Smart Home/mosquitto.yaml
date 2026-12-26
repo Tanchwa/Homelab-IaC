@@ -126,23 +126,27 @@ data:
     # If TLS is not compiled, plaintext "username:password" lines bay be used
     # password_file /mosquitto/config/passwd
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+# Note: Mosquitto speaks raw MQTT over TCP 1883 rather than HTTP; this HTTPRoute
+# preserves the prior Ingress rule onto cilium-private. For native TCP MQTT
+# exposure, switch to a dedicated LoadBalancer Service or TCPRoute.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
   name: mosquitto
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+  namespace: smarthome
 spec:
-  ingressClassName: iot-nginx
+  parentRefs:
+    - name: cilium-private
+      namespace: cilium-private
+      sectionName: https
+  hostnames:
+    - mqqt.andrewsutliff.com
   rules:
-    - host: mqqt.andrewsutliff.com
-      http:
-        paths:
-        - path: /
-          pathType: Prefix
-          backend:
-            service:
-              name: mosquitto
-              port:
-                name: "mqqt"
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: mosquitto
+          port: 1883
 

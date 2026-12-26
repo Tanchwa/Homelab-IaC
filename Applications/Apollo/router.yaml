@@ -33,19 +33,7 @@ spec:
             ports:
               - containerPort: 8081
         ingress:
-          enabled: true
-          className: private-nginx
-          annotations:
-              cert-manager.io/cluster-issuer: "cloudflare-issuer"
-          hosts: 
-            - host: "apollo.andrewsutliff.com"
-              paths: 
-                - path: /
-                  pathType: Prefix
-          tls:
-            - hosts:
-                - "apollo.andrewsutliff.com"
-              secretName: apollo-router-http-tls
+          enabled: false
         #extraVolumeMounts:
         # - name: rhai-volume
         #    mountPath: /dist/rhai

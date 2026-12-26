@@ -18,19 +18,7 @@ spec:
         image:
           repository: ghcr.io/tanchwa/apollo-k8s-reference-arch/client
         ingress:
-          enabled: true
-          className: private-nginx
-          annotations:
-              cert-manager.io/cluster-issuer: "cloudflare-issuer"
-          hosts: 
-            - host: "apollo-app.andrewsutliff.com"
-              paths: 
-                - path: /
-                  pathType: Prefix
-          tls:
-            - hosts:
-                - "apollo-app.andrewsutliff.com"
-              secretName: apollo-app-http-tls
+          enabled: false
 
   sources: []
   project: default
