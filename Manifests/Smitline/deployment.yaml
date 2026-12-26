@@ -41,6 +41,8 @@ spec:
               value: "k8s_launcher:create"
             - name: SMITLINE_ALLOWED_CALLING_CODES
               value: "1,886"
+            - name: SMITLINE_EXTRA_VOICES
+              value: "tanyang,bailin,pearl,halo,aabha,sandeul,calandria,compas,hornero,luciernaga,destello,senda,lino,yomna,nader,yaz,orkun"
             - name: SMITLINE_K8S_NAMESPACE
               valueFrom:
                 fieldRef:
