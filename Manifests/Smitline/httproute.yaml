@@ -21,3 +21,25 @@ spec:
       backendRefs:
         - name: smitline
           port: 8095
+---
+# I'm going to create a path for my inbound phone gateway 
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: smitline-phone-gateway
+  namespace: smitline
+spec:
+  parentRefs:
+    - name: cilium-public
+      namespace: cilium-public
+      sectionName: https
+  hostnames:
+    - smitline.andrewsutliff.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /twilio
+      backendRefs:
+        - name: smitline
+          port: 8766

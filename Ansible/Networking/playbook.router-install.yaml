@@ -198,7 +198,7 @@
         source: any
         destination: IP:wan:443
         target: "{{ k8s_public_ingress_lb_ip }}:443"
-        state: absent
+        state: present
 
 #- name: Setup Remote Router
 #  hosts: openwrt
