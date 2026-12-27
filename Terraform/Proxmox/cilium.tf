@@ -93,10 +93,20 @@ resource "helm_release" "cilium" {
       hostRoot = "/sys/fs/cgroup"
     }
 
+    # Restart agent/operator/envoy pods automatically when cilium-config changes
+    # (prevents deadlock where cilium-agent waits for Envoy CRDs that a stale
+    # cilium-operator never registered).
+    rollOutCiliumPods = true
+
     # Remove the node.cilium.io/agent-not-ready taint automatically once Cilium
     # is running on each node so pods can be scheduled.
     operator = {
       removeCiliumNodeTaints = true
+      rollOutPods            = true
+    }
+
+    envoy = {
+      rollOutPods = true
     }
 
     hubble = {
@@ -129,7 +139,7 @@ resource "helm_release" "cilium" {
     }
   })]
 
-  timeout = 480
+  timeout = 500
 
   depends_on = [talos_cluster_kubeconfig.this]
 }
