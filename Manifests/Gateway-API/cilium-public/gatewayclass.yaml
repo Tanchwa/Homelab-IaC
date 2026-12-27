@@ -4,4 +4,4 @@ metadata:
   name: cilium-public
 spec:
   controllerName: io.cilium/gateway-controller
-  description: Cilium Gateway API class for public external-facing homelab services
+  description: Cilium Gateway API class for public external-facing services
