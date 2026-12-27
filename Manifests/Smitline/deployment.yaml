@@ -37,6 +37,8 @@ spec:
               value: "0.0.0.0"
             - name: SMITLINE_ALLOWED_HOSTS
               value: "smitline.andrewsutliff.com"
+            - name: SMITLINE_PUBLIC_URL
+              value: "https://smitline.andrewsutliff.com"
             - name: SMITLINE_MEETING_LAUNCHER
               value: "k8s_launcher:create"
             - name: SMITLINE_ALLOWED_CALLING_CODES
